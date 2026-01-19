@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="ISO-8859-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Avalanche Risk Assessment</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #1e88e5;
+            color: white;
+            border-radius: 8px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: #1e88e5;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #1e88e5;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #1e88e5; /* Blue color for the label */
+            font-weight: bold; /* Make the label bold */
+            display: block; /* Ensure it appears above the select on mobile */
+        }
+
+        form {
+            display: block;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        /* Updated Select Dropdown Styling */
+        select {
+            font-size: 1em;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #1e88e5; /* Blue border */
+            color: #333; /* Default text color */
+            background-color: #f8f9fa; /* Light background for dropdown */
+            cursor: pointer;
+            min-width: 150px; /* Minimum width for dropdown */
+            max-width: 300px; /* Maximum width for dropdown */
+            width: auto; /* Adjust width based on content */
+            white-space: nowrap; /* Prevent text from wrapping */
+        }
+
+        button {
+            background-color: #1e88e5;
+            color: white;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+            width: auto;
+            min-width: 150px;
+        }
+
+        button:hover {
+            background-color: #1565c0; /* Darker blue on hover */
+        }
+
+        /* Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 columns for larger screens */
+            grid-template-rows: auto auto; /* Adjust rows automatically */
+            gap: 20px; /* Spacing between boxes */
+            margin-top: 25px;
+        }
+
+        .section-box {
+            font-size: 1.1em;
+            line-height: 1.8;
+            background-color: #e0f4ff; /* Light blue section boxes */
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #cfe9ff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for a polished look */
+            text-align: justify;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease-in-out; /* Smooth transition for hover effects */
+        }
+
+        .section-box:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px); /* Slight lift on hover */
+        }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #1e88e5;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .insights-box h4 {
+            margin-bottom: 5px;
+            border-bottom: 1px solid #ddd; /* Add separator below each insight title */
+            padding-bottom: 5px;
+        }
+
+        /* Responsive Styling for Phones */
+        @media (max-width: 768px) {
+            .grid-container {
+                display: flex; /* Switch to flexbox layout */
+                flex-direction: column; /* Stack boxes vertically */
+                align-items: center; /* Center boxes horizontally */
+                gap: 20px; /* Add spacing between boxes */
+            }
+
+            .section-box {
+                margin: 0 auto; /* Center each box horizontally */
+                padding: 15px; /* Adjust padding for smaller screens */
+                width: 95%; /* Make the boxes occupy 95% of the screen width */
+                box-sizing: border-box; /* Ensure padding is included in width */
+            }
+
+            form {
+                flex-direction: column; /* Stack form elements vertically */
+                align-items: stretch; /* Make form elements span full width */
+                gap: 10px; /* Add spacing between elements */
+                width: 95%; /* Center the form on mobile */
+                margin: 0 auto; /* Center the form */
+            }
+
+            label {
+                text-align: left; /* Keep label aligned to the left */
+            }
+
+            select, button {
+                width: 100%; /* Full-width form elements */
+            }
+        }
+        
+        /* New styles for form sections */
+        .form-section {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 4px;
+            background-color: #fff;
+        }
+        
+        .form-section label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #1e88e5;
+        }
+        
+        .form-section input,
+        .form-section select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        .error-message {
+            color: red;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #ffebee;
+            border-radius: 4px;
+        }
+        
+        .results-section {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .weather-info {
+            background-color: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .weather-info h4 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+        
+        .weather-info ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .weather-info li {
+            margin-bottom: 8px;
+        }
+        
+        .risk-assessment {
+            background-color: #fff3e0;
+            border: 1px solid #ff9800;
+            border-radius: 4px;
+            padding: 15px;
+        }
+        
+        .risk-assessment h4 {
+            margin-top: 0;
+            color: #e65100;
+        }
+        
+        .assessment-content {
+            line-height: 1.6;
+            color: #333;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        
+        .assessment-content h3 {
+            color: #1976d2;
+            margin: 25px 0 15px 0;
+            font-size: 1.3em;
+            border-bottom: 2px solid #e3f2fd;
+            padding-bottom: 8px;
+        }
+        
+        .assessment-content h3:first-child {
+            margin-top: 0;
+        }
+        
+        .assessment-content p {
+            margin: 15px 0;
+        }
+        
+        .assessment-content ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .assessment-content li {
+            margin: 10px 0;
+            position: relative;
+            padding-left: 5px;
+        }
+        
+        .assessment-content strong {
+            color: #1565c0;
+            font-weight: 600;
+        }
+        
+        .assessment-content .risk-level {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin: 0 2px;
+        }
+        
+        .assessment-content .risk-level.extreme {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        .assessment-content .risk-level.high {
+            background-color: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .assessment-content .risk-level.considerable {
+            background-color: #fff8e1;
+            color: #f9a825;
+        }
+        
+        .assessment-content .risk-level.moderate {
+            background-color: #f1f8e9;
+            color: #558b2f;
+        }
+        
+        .assessment-content .risk-level.low {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        /* Enhanced styling for detailed assessment */
+        .incident-details {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        .incident-details h5 {
+            margin: 0 0 8px 0;
+            color: #495057;
+        }
+        
+        .incident-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 8px;
+            font-size: 0.9em;
+        }
+        
+        .incident-item {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .incident-label {
+            font-weight: bold;
+            color: #6c757d;
+        }
+        
+        .incident-value {
+            color: #495057;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background-color: white;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .stat-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #1e88e5;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        
+        /* Location search suggestions */
+        .search-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        .search-container input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        .search-container input:focus {
+            outline: none;
+            border-color: #1976d2;
+            box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+        }
+        
+        .suggestions-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-top: none;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .suggestion {
+            padding: 8px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .suggestion:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .suggestion.region {
+            color: #2196f3;
+            font-weight: bold;
+        }
+        
+        .suggestion.location {
+            padding-left: 24px;
+            font-size: 0.95em;
+            color: #555;
+            background-color: white;
+        }
+        
+        .suggestion.location:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .suggestion-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .suggestion-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .suggestion-text {
+            font-weight: 500;
+        }
+        
+        .suggestion-region {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .suggestion-metadata {
+            font-size: 0.85em;
+        }
+        
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+        
+        .data-summary {
+            background-color: #f3e5f5;
+            border: 1px solid #9c27b0;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .data-summary h4 {
+            margin-top: 0;
+            color: #7b1fa2;
+        }
+        
+        .data-summary p {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Assessment Boxes */
+        .assessment-box {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ddd;
+            background: #f9f9f9;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .assessment-box h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        .box-content {
+            line-height: 1.6;
+        }
+        
+        /* Box color variations */
+        .historical-box {
+            border-left-color: #4CAF50;
+            background: #f1f8e9;
+        }
+        
+        .casualty-box {
+            border-left-color: #f44336;
+            background: #ffebee;
+        }
+        
+        .risk-box {
+            border-left-color: #ff9800;
+            background: #fff3e0;
+        }
+        
+        .current-box {
+            border-left-color: #2196F3;
+            background: #e3f2fd;
+        }
+        
+        .safety-box {
+            border-left-color: #9C27B0;
+            background: #f3e5f5;
+        }
+        
+        .incident-box {
+            border-left-color: #607D8B;
+            background: #eceff1;
+        }
+
+        /* Add styles for location count badge */
+        .location-count {
+            background-color: #bbdefb;
+            color: #1976d2;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-left: 8px;
+        }
+        
+        .subregion-tag {
+            color: #666;
+            font-size: 0.85em;
+            margin-left: 8px;
+            font-style: italic;
+        }
+
+        .main-text {
+            flex-grow: 1;
+        }
+
+        .search-header {
+            margin-bottom: 10px;
+        }
+
+        .search-header h3 {
+            color: #1976d2;
+            margin: 0 0 12px 0;
+            font-size: 1.2em;
+        }
+        
+        .search-info {
+            color: #666;
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+
+        .region-text {
+            color: #1976d2;
+            font-weight: bold;
+            padding: 2px 4px;
+            background-color: #e3f2fd;
+            border-radius: 3px;
+        }
+        
+        .option-item {
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .option-item.region {
+            background-color: #e3f2fd;
+            color: #1976d2;
+            font-weight: bold;
+        }
+
+        .option-item.location {
+            padding-left: 24px;
+            background-color: white;
+            border: 1px solid #e9ecef;
+            color: #555;
+        }
+
+        .info-message {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .no-data {
+            background-color: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        /* Add these styles to the existing styles */
+        .incident {
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #f8f9fa;
+        }
+        .incident-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .detail-group {
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .detail-group h4 {
+            margin: 0 0 10px 0;
+            color: #34495e;
+        }
+
+        .conditions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .condition-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .condition-item label {
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .condition-item input,
+        .condition-item select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .incidents-section {
+            margin-top: 30px;
+        }
+
+        .incidents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .incident-box {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 20px;
+            border: 1px solid #eee;
+        }
+
+        .incident-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .incident-header h3 {
+            margin: 0;
+            color: #2196f3;
+            font-size: 1.2em;
+        }
+
+        .incident-header .location {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .incident-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .detail-group {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .detail-group h4 {
+            margin: 0 0 8px 0;
+            color: #333;
+            font-size: 1em;
+        }
+
+        .detail-group p {
+            margin: 5px 0;
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 768px) {
+            .conditions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .conditions-row {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .condition-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .condition-item label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: normal;
+        }
+
+        .condition-item input,
+        .condition-item select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            -moz-appearance: textfield;
+        }
+
+        /* Remove number input spinners */
+        .condition-item input::-webkit-outer-spin-button,
+        .condition-item input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        @media (max-width: 900px) {
+            .conditions-row {
+                flex-direction: column;
+            }
+            .condition-item {
+                width: 100%;
+            }
+        }
+
+        .incident-box {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 20px;
+            border: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .incident-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .incident-header h3 {
+            margin: 0;
+            color: #2196f3;
+            font-size: 1.2em;
+        }
+
+        .incident-header .location {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .incident-narrative {
+            color: #333;
+            line-height: 1.6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .narrative-text {
+            margin-bottom: 15px;
+            white-space: normal;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .additional-notes {
+            font-style: italic;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            margin-top: 15px;
+            white-space: normal;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            max-width: 100%;
+        }
+
+        .incidents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .incidents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .incident-box {
+                margin: 10px 0;
+                width: 100%;
+            }
+            
+            .narrative-text,
+            .additional-notes {
+                font-size: 0.95em;
+            }
+        }
+
+        .ai-assessment-section {
+            margin-top: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .ai-assessment-section h2 {
+            color: #2196f3;
+            margin-top: 0;
+        }
+
+        .current-conditions {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .current-conditions h3 {
+            margin-top: 0;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .conditions-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .condition-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .condition-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .condition-value {
+            color: #333;
+        }
+
+        .assessment-content {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .assessment-content h1,
+        .assessment-content h2,
+        .assessment-content h3 {
+            color: #2196f3;
+        }
+
+        .assessment-content ul {
+            padding-left: 20px;
+        }
+
+        .assessment-content li {
+            margin-bottom: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .spinner {
+            display: inline-block;
+        }
+
+        .location-highlight {
+            color: #1976d2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Avalanche Risk Assessment</h1>
+    
+    <div style="background-color: #ffebee; border: 2px solid #ef5350; padding: 15px; margin: 20px 0; border-radius: 4px;">
+        <h3 style="color: #c62828; margin-top: 0;">⚠️ SAFETY WARNING</h3>
+        <p style="font-weight: bold;">This tool is for educational and research purposes only. Never rely solely on AI-generated assessments for safety-critical decisions.</p>
+        <p style="margin-bottom: 0;">Always check official avalanche bulletins and consult with local mountain guides or avalanche professionals before entering avalanche terrain.</p>
+    </div>
+    
+    {% if error %}
+    <div class="error-message" style="background-color: #ffebee; border: 2px solid #ef5350; padding: 15px; margin: 20px 0; border-radius: 4px;">
+        <h3 style="color: #c62828; margin-top: 0;">⚠️ Error</h3>
+        <p>{{ error }}</p>
+        {% if "timed out" in error or "Could not connect" in error %}
+        <div style="margin-top: 10px;">
+            <p><strong>Tips for International Users:</strong></p>
+            <ul>
+                <li>The data comes from an Austrian server (LAWIS.at) which might be slower to access from your location</li>
+                <li>Try refreshing the page</li>
+                <li>If the problem persists, try again later when European internet traffic is lower</li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <form method="POST" autocomplete="off">
+        <div class="form-section">
+            <div class="search-header">
+                <h3>Search Location</h3>
+                <div class="search-info">
+                    Start typing to search. You can select a region (shown in blue) to include all locations in that area, or a specific location from the list (scroll below the regions)
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" id="location" name="location" placeholder="Type to search regions or locations..." required autocomplete="off" value="{{ location if location else '' }}">
+                <div id="suggestions" class="suggestions-dropdown"></div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Current Conditions (Optional)</h3>
+            <p class="search-info">Fill these in to get AI-powered risk assessment</p>
+            
+            <div class="conditions-row">
+                <div class="condition-item">
+                    <label for="weather_conditions">Weather Conditions:</label>
+                    <select id="weather_conditions" name="weather_conditions" autocomplete="off">
+                        <option value="">Select weather conditions...</option>
+                        <option value="clear" {% if weather_conditions == 'clear' %}selected{% endif %}>Clear/Sunny</option>
+                        <option value="cloudy" {% if weather_conditions == 'cloudy' %}selected{% endif %}>Cloudy</option>
+                        <option value="snowing" {% if weather_conditions == 'snowing' %}selected{% endif %}>Snowing</option>
+                        <option value="stormy" {% if weather_conditions == 'stormy' %}selected{% endif %}>Stormy/High winds</option>
+                        <option value="rain" {% if weather_conditions == 'rain' %}selected{% endif %}>Rain</option>
+                    </select>
+                </div>
+
+                <div class="condition-item">
+                    <label for="temperature">Temperature (°C):</label>
+                    <input type="text" id="temperature" name="temperature" placeholder="e.g., -5" autocomplete="off" value="{{ temperature if temperature else '' }}">
+                </div>
+
+                <div class="condition-item">
+                    <label for="recent_snow">Recent Snowfall (cm):</label>
+                    <input type="text" id="recent_snow" name="recent_snow" placeholder="e.g., 30" autocomplete="off" value="{{ recent_snow if recent_snow else '' }}">
+                </div>
+
+                <div class="condition-item">
+                    <label for="elevation">Elevation (m):</label>
+                    <input type="text" id="elevation" name="elevation" placeholder="e.g., 2500" autocomplete="off" value="{{ elevation if elevation else '' }}">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" id="submit-btn">Show Data</button>
+        <div id="loading-indicator" style="display: none; text-align: center; margin: 20px 0;">
+            <div class="spinner" style="margin: 0 auto; width: 32px; height: 32px; border: 4px solid #e0e0e0; border-top: 4px solid #1e88e5; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        </div>
+    </form>
+
+    {% if location and not historical_incidents %}
+    <div class="no-data">
+        <h3>No Historical Data</h3>
+        <p>No avalanche incidents found for {{ location }}. This could mean either:</p>
+        <ul>
+            <li>No recorded incidents in this location</li>
+            <li>The location name might be spelled differently in our database</li>
+        </ul>
+    </div>
+    {% endif %}
+
+    {% if weather_conditions or temperature or recent_snow or elevation %}
+    <div class="ai-assessment-section">
+        <div style="background-color: #fff3e0; border: 2px solid #ff9800; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <h3 style="color: #e65100; margin-top: 0;">⚠️ IMPORTANT DISCLAIMER</h3>
+            <p style="font-weight: bold; margin-bottom: 10px;">This is an AI-generated assessment based on historical data and should NOT be your only source for decision-making.</p>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li>The authors and operators of this system are NOT responsible for any decisions made based on this output.</li>
+                <li>This is NOT professional or legal advice.</li>
+                <li>Always consult local avalanche bulletins, professional guides, and official weather services.</li>
+                <li>When in doubt, choose the safer option.</li>
+            </ul>
+        </div>
+        <h2>AI Risk Assessment Based on Current Conditions</h2>
+        <div class="current-conditions">
+            <h3>Current Conditions Analysis</h3>
+            <div class="conditions-summary">
+                <div class="condition-item">
+                    <span class="condition-label">Weather:</span>
+                    <span class="condition-value">{{ weather_conditions if weather_conditions else "Not specified" }}</span>
+                </div>
+                <div class="condition-item">
+                    <span class="condition-label">Temperature:</span>
+                    <span class="condition-value">{{ temperature if temperature else "Not specified" }}°C</span>
+                </div>
+                <div class="condition-item">
+                    <span class="condition-label">Recent Snowfall:</span>
+                    <span class="condition-value">{{ recent_snow if recent_snow else "Not specified" }} cm</span>
+                </div>
+                <div class="condition-item">
+                    <span class="condition-label">Elevation:</span>
+                    <span class="condition-value">{{ elevation if elevation else "Not specified" }} m</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="assessment-content">
+            {{ ai_assessment|safe }}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if historical_incidents %}
+    <div class="incidents-section">
+        <h2>Historical Incidents for <span class="location-highlight">{{ selected_location }}</span></h2>
+        <div class="incidents-grid">
+            {% for incident in historical_incidents %}
+            <div class="incident-box">
+                <div class="incident-header">
+                    <h3>{{ incident.date|format_date if incident.date else "Date Unknown" }}</h3>
+                    {% if incident.location_name %}
+                    <div class="location">{{ incident.location_name }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="incident-narrative">
+                    <p class="narrative-text">
+                        {% set has_location_details = false %}
+                        {% if (incident.conditions.aspect and incident.conditions.aspect != 'Unknown') or 
+                              (incident.conditions.elevation and incident.conditions.elevation != 'Unknown') or 
+                              (incident.conditions.slope_angle and incident.conditions.slope_angle != 'Unknown') %}
+                            {% set has_location_details = true %}
+                            The avalanche occurred on a <strong>{{ incident.conditions.aspect }}-facing</strong> slope{% if incident.conditions.elevation and incident.conditions.elevation != 'Unknown' %} at <strong>{{ incident.conditions.elevation }}</strong>m{% endif %}{% if incident.conditions.slope_angle and incident.conditions.slope_angle != 'Unknown' %} with a <strong>{{ incident.conditions.slope_angle }}°</strong> slope{% endif %}.
+                        {% endif %}
+
+                        {% if (incident.type and incident.type != 'Unknown') or (incident.size and incident.size != 'Unknown') %}
+                            {% if not has_location_details %}The avalanche was{% else %}It was{% endif %} <strong>{% if incident.type and incident.type != 'Unknown' %}{{ incident.type }}{% endif %}{% if incident.size and incident.size != 'Unknown' %}{% if incident.type and incident.type != 'Unknown' %}, {% endif %}{{ incident.size }}{% endif %}</strong> avalanche.
+                        {% endif %}
+
+                        {% if incident.avalanche_details.release_type and incident.avalanche_details.release_type != 'Unknown' %}
+                            The release was {{ incident.avalanche_details.release_type }}{% if incident.avalanche_details.humidity and incident.avalanche_details.humidity != 'Unknown' %} with {{ incident.avalanche_details.humidity }} snow{% endif %}.
+                        {% endif %}
+
+                        {% set has_dimensions = false %}
+                        {% if (incident.avalanche_details.length and incident.avalanche_details.length != 'Unknown') or
+                              (incident.avalanche_details.width and incident.avalanche_details.width != 'Unknown') or
+                              (incident.avalanche_details.thickness and incident.avalanche_details.thickness != 'Unknown') %}
+                            {% set has_dimensions = true %}
+                            Dimensions: {{ incident.avalanche_details.length }}m long × {{ incident.avalanche_details.width }}m wide × {{ incident.avalanche_details.thickness }}m deep.
+                        {% endif %}
+
+                        {% if (incident.conditions.danger_rating and incident.conditions.danger_rating != 'Unknown') %}
+                            Danger rating was <strong>{{ incident.conditions.danger_rating }}</strong>{% if incident.conditions.danger_problem and incident.conditions.danger_problem != 'Unknown' %} due to <strong>{{ incident.conditions.danger_problem }}</strong>{% endif %}.
+                        {% endif %}
+
+                        {% if incident.group_details.size and incident.group_details.size != '0' and incident.group_details.size != 'Unknown' %}
+                            {% if incident.group_details.size == '1' %}One person{% else %}A group of {{ incident.group_details.size }} people{% endif %} was involved{% if incident.conditions.travel_mode and incident.conditions.travel_mode != 'Unknown' %} during {{ incident.conditions.travel_mode }}{% endif %}.
+                        {% endif %}
+
+                        {% if (incident.impact.caught and incident.impact.caught != 0) or
+                              (incident.impact.buried and incident.impact.buried != 0) or
+                              (incident.impact.injured and incident.impact.injured != 0) or
+                              (incident.impact.fatal and incident.impact.fatal != 0) %}
+                            {% if incident.impact.caught and incident.impact.caught != 0 %}{% if incident.impact.caught == 1 %}One person was caught{% else %}{{ incident.impact.caught }} people were caught{% endif %}{% endif %}{% if incident.impact.buried and incident.impact.buried != 0 %}{% if incident.impact.caught and incident.impact.caught != 0 %}, {% endif %}{% if incident.impact.buried == 1 %}one was buried{% else %}{{ incident.impact.buried }} were buried{% endif %}{% endif %}{% if incident.impact.injured and incident.impact.injured != 0 %}{% if incident.impact.caught != 0 or incident.impact.buried != 0 %}, {% endif %}{% if incident.impact.injured == 1 %}one was injured{% else %}{{ incident.impact.injured }} were injured{% endif %}{% endif %}{% if incident.impact.fatal and incident.impact.fatal != 0 %}{% if incident.impact.caught != 0 or incident.impact.buried != 0 or incident.impact.injured != 0 %}, and {% endif %}{% if incident.impact.fatal == 1 %}one was fatal{% else %}{{ incident.impact.fatal }} were fatal{% endif %}{% endif %}.
+                        {% endif %}
+                    </p>
+
+                    {% if incident.comments and incident.comments != 'Unknown' %}
+                    <p class="additional-notes">Additional notes: {{ incident.comments }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if not risk_assessment and historical_incidents and not weather_conditions and not temperature and not recent_snow and not elevation %}
+    <div class="info-message">
+        <h3>Want AI Risk Assessment?</h3>
+        <p>To get AI-powered risk assessment and recommendations:</p>
+        <ol>
+            <li>Fill in the current conditions above (weather, temperature, snowfall, elevation)</li>
+            <li>Click "Show Data" to compare current conditions with historical patterns</li>
+        </ol>
+    </div>
+    {% endif %}
+</div>
+
+<footer>
+    <p>Contact: <a href="mailto:bienkowska.o@gmail.com" style="color: white; text-decoration: underline;">bienkowska.o@gmail.com</a></p>
+</footer>
+
+<script>
+    // Show loading indicator when form is submitted
+    document.querySelector('form').addEventListener('submit', function() {
+        document.getElementById('loading-indicator').style.display = 'block';
+        document.getElementById('submit-btn').disabled = true;
+        
+        // Store form values in sessionStorage when submitting
+        sessionStorage.setItem('formValues', JSON.stringify({
+            location: document.getElementById('location').value,
+            weather_conditions: document.getElementById('weather_conditions').value,
+            temperature: document.getElementById('temperature').value,
+            recent_snow: document.getElementById('recent_snow').value,
+            elevation: document.getElementById('elevation').value
+        }));
+    });
+
+    // Function to clear form values
+    function clearFormValues() {
+        document.getElementById('location').value = '';
+        document.getElementById('weather_conditions').value = '';
+        document.getElementById('temperature').value = '';
+        document.getElementById('recent_snow').value = '';
+        document.getElementById('elevation').value = '';
+        sessionStorage.removeItem('formValues');
+    }
+
+    // Handle page refresh and new sessions
+    window.addEventListener('load', function() {
+        // Check if this is a page refresh (not a form submission)
+        if (document.referrer === window.location.href) {
+            // This is a refresh - clear the form
+            clearFormValues();
+        } else {
+            // This is a new page load or navigation - check for stored values
+            const storedValues = sessionStorage.getItem('formValues');
+            if (!storedValues) {
+                clearFormValues();
+            }
+        }
+    });
+
+    // Clear form values when leaving the page
+    window.addEventListener('beforeunload', function() {
+        sessionStorage.removeItem('formValues');
+    });
+
+    // Function to highlight risk levels
+    function highlightRiskLevels() {
+        const assessmentContent = document.querySelector('.assessment-content');
+        if (!assessmentContent) return;
+
+        const riskLevels = ['Low', 'Moderate', 'Considerable', 'High', 'Extreme'];
+        const riskRegex = new RegExp(`\\*\\*(${riskLevels.join('|')})\\*\\*`, 'g');
+        
+        assessmentContent.innerHTML = assessmentContent.innerHTML.replace(
+            riskRegex,
+            (match, level) => `<span class="risk-level ${level.toLowerCase()}">${level}</span>`
+        );
+    }
+
+    // Call the function when the page loads
+    window.addEventListener('load', highlightRiskLevels);
+
+    // Handle location search
+    const locationInput = document.getElementById('location');
+    const suggestionsDiv = document.getElementById('suggestions');
+    let locations = [];
+
+    // Function to fetch and update locations
+    async function fetchLocations() {
+        try {
+            const response = await fetch('/api/locations');
+            locations = await response.json();
+        } catch (error) {
+            console.error('Error fetching locations:', error);
+        }
+    }
+
+    // Call once on page load
+    fetchLocations();
+
+    // Function to show suggestions
+    function showSuggestions(query) {
+        query = query.toLowerCase();
+        const matches = locations.filter(loc => 
+            loc.name.toLowerCase().includes(query)
+        );
+
+        suggestionsDiv.innerHTML = '';
+        if (matches.length > 0) {
+            matches.forEach(match => {
+                const div = document.createElement('div');
+                div.className = 'suggestion ' + (match.is_region ? 'region' : '');
+                div.textContent = match.name;
+                if (!match.is_region && match.region) {
+                    const regionSpan = document.createElement('span');
+                    regionSpan.className = 'subregion-tag';
+                    regionSpan.textContent = `in ${match.region}`;
+                    div.appendChild(regionSpan);
+                }
+                div.onclick = () => {
+                    locationInput.value = match.name;
+                    suggestionsDiv.style.display = 'none';
+                };
+                suggestionsDiv.appendChild(div);
+            });
+            suggestionsDiv.style.display = 'block';
+        } else {
+            suggestionsDiv.style.display = 'none';
+        }
+    }
+
+    // Handle input changes
+    locationInput.addEventListener('input', (e) => {
+        const query = e.target.value;
+        if (query.length >= 2) {
+            showSuggestions(query);
+        } else {
+            suggestionsDiv.style.display = 'none';
+        }
+    });
+
+    // Hide suggestions when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.matches('#location') && !e.target.matches('.suggestion')) {
+            suggestionsDiv.style.display = 'none';
+        }
+    });
+
+    // Check if this is a fresh session
+    window.addEventListener('load', function() {
+        // Generate a unique session ID when the page first loads
+        if (!sessionStorage.getItem('avalancheSessionId')) {
+            sessionStorage.setItem('avalancheSessionId', Date.now().toString());
+            // Clear any form values since this is a fresh session
+            document.getElementById('location').value = '';
+            document.getElementById('weather_conditions').value = '';
+            document.getElementById('temperature').value = '';
+            document.getElementById('recent_snow').value = '';
+            document.getElementById('elevation').value = '';
+        }
+    });
+</script>
+
+</body>
+</html>
